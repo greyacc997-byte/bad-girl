@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIOLATION DETECTED</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#FF1E3C;
+    --darkred:#7A0012;
+    --black:#0A0002;
+    --white:#FFF5F6;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,0,30,0.06) 0 2px, transparent 2px 26px),
+      radial-gradient(circle at 50% 30%, #3a0008 0%, var(--black) 70%);
+    font-family:'Rajdhani', sans-serif;
+    color:var(--white);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:30px 16px;
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+  }
+
+  .scanlines{
+    position:fixed; inset:0;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 3px);
+    pointer-events:none;
+    z-index:5;
+  }
+
+  .vignette{
+    position:fixed; inset:0;
+    box-shadow: inset 0 0 220px 60px rgba(0,0,0,0.85);
+    pointer-events:none;
+    z-index:4;
+  }
+
+  .siren{
+    position:fixed; inset:0;
+    background: radial-gradient(circle at 50% 50%, rgba(255,30,60,0.35), transparent 60%);
+    animation: pulse 1.1s ease-in-out infinite;
+    pointer-events:none;
+    z-index:1;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:0.3; }
+    50%{ opacity:0.85; }
+  }
+
+  .icon-row{
+    display:flex;
+    gap:18px;
+    margin-bottom:14px;
+    z-index:2;
+  }
+  .icon-row span{
+    font-size:34px;
+    animation: blink 1s steps(1) infinite;
+  }
+  .icon-row span:nth-child(2){ animation-delay:.15s; }
+  .icon-row span:nth-child(3){ animation-delay:.3s; }
+  @keyframes blink{
+    0%,49%{ opacity:1; }
+    50%,100%{ opacity:0.25; }
+  }
+
+  .tag{
+    font-family:'Oswald', sans-serif;
+    letter-spacing:6px;
+    font-size:13px;
+    color:#FFB3BF;
+    margin-bottom:6px;
+    z-index:2;
+  }
+
+  h1{
+    font-family:'Oswald', sans-serif;
+    font-weight:700;
+    font-size:clamp(30px, 8vw, 58px);
+    letter-spacing:2px;
+    margin:0 0 8px;
+    color:var(--white);
+    text-shadow: 0 0 18px rgba(255,30,60,0.9), 0 0 40px rgba(255,30,60,0.5);
+    z-index:2;
+    animation: glitch 3.2s infinite;
+  }
+  @keyframes glitch{
+    0%,92%,100%{ transform:translate(0,0); }
+    93%{ transform:translate(-2px,1px); }
+    94%{ transform:translate(2px,-1px); }
+    95%{ transform:translate(-1px,0); }
+    96%{ transform:translate(1px,1px); }
+  }
+
+  .sub{
+    font-size:18px;
+    font-weight:600;
+    color:#FFD9DD;
+    margin-bottom:26px;
+    z-index:2;
+    max-width:440px;
+  }
+
+  .panel{
+    z-index:2;
+    background:rgba(20,0,4,0.6);
+    border:1.5px solid rgba(255,30,60,0.55);
+    border-radius:10px;
+    padding:16px 22px;
+    max-width:420px;
+    width:100%;
+    margin-bottom:34px;
+    font-size:14.5px;
+    line-height:2;
+    text-align:right;
+    backdrop-filter: blur(2px);
+  }
+  .panel .row{ display:flex; justify-content:space-between; gap:10px; }
+  .panel .label{ color:#FFAEB9; font-weight:600; }
+  .panel .val{ font-weight:700; }
+
+  .btn-zone{
+    position:relative;
+    width:100%;
+    max-width:420px;
+    height:70px;
+    z-index:3;
+  }
+
+  #sorryBtn{
+    position:fixed;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    background:var(--red);
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:16px 30px;
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    font-size:16px;
+    letter-spacing:1px;
+    cursor:pointer;
+    box-shadow:0 8px 20px -6px rgba(255,30,60,0.8);
+    transition: top .18s ease, left .18s ease, transform .18s ease;
+    white-space:nowrap;
+  }
+
+  .caught-msg{
+    margin-top:16px;
+    font-size:13px;
+    color:#FFB3BF;
+    opacity:0.75;
+    z-index:2;
+    letter-spacing:1px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .siren, h1, .icon-row span{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scanlines"></div>
+<div class="vignette"></div>
+<div class="siren"></div>
+
+<div class="icon-row">
+  <span>🚨</span><span>⚠️</span><span>🚨</span>
+</div>
+
+<div class="tag">SYSTEM ALERT // VIOLATION LOG #001</div>
+<h1>A BAD GIRL DETECTED</h1>
+
+<div class="btn-zone">
+  <button id="sorryBtn">آسفة ما تعاقبنيش 🙏</button>
+</div>
+
+<div class="caught-msg" id="caughtMsg">تدي زبي</div>
+
+<script>
+  const btn = document.getElementById('sorryBtn');
+  const zone = document.querySelector('.btn-zone');
+  const msg = document.getElementById('caughtMsg');
+  const replies = [
+    "لقلاوي قتلك",
+    " ماقنعتينيش",
+    "فخاضك شابين بصح نن مكاش",
+    "قيو خخخخخخ",
+    "ربي يعاونك"
+  ];
+  let count = 0;
+
+  function moveButton(){
+    const bw = btn.offsetWidth;
+    const bh = btn.offsetHeight;
+    const margin = 16;
+    const maxX = Math.max(window.innerWidth - bw - margin*2, 0);
+    const maxY = Math.max(window.innerHeight - bh - margin*2, 0);
+    const x = margin + Math.random() * maxX;
+    const y = margin + Math.random() * maxY;
+    btn.style.left = x + 'px';
+    btn.style.top = y + 'px';
+    btn.style.transform = 'translate(0,0)';
+  }
+
+  function dodge(){
+    moveButton();
+    count++;
+    msg.textContent = replies[count % replies.length];
+  }
+
+  btn.addEventListener('mouseenter', dodge);
+  btn.addEventListener('click', (e)=>{ e.preventDefault(); dodge(); });
+  btn.addEventListener('touchstart', (e)=>{ e.preventDefault(); dodge(); }, {passive:false});
+</script>
+
+</body>
+</html>
